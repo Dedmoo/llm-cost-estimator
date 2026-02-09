@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-cost-estimator"
+version = "0.1.0"
+description = "Estimate token usage and cost for LLM prompts across models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Mehmet Serin" }]
+keywords = ["llm", "tokens", "cost", "openai", "anthropic", "gemini"]
+
+[project.scripts]
+llm-cost-estimator = "llm_cost_estimator.cli:main"
+
+[tool.setuptools]
+packages = ["llm_cost_estimator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
