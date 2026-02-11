@@ -34,3 +34,11 @@ def test_mini_cheaper_than_flagship():
     mini = estimate("x " * 200, "gpt-4o-mini", 200)
     flagship = estimate("x " * 200, "gpt-4o", 200)
     assert mini.total_cost < flagship.total_cost
+
+
+def test_new_budget_models_are_supported():
+    assert "deepseek-chat" in supported_models()
+    assert "llama-3-1-70b" in supported_models()
+    assert "gpt-4-1" in supported_models()
+    cheap = estimate("hello world", "deepseek-chat", 50)
+    assert cheap.total_cost > 0
