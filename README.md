@@ -70,10 +70,13 @@ type prompt.txt | python -m llm_cost_estimator.cli - -m claude-3-5-sonnet
 | --- | --- | --- |
 | gpt-4o | 2.50 | 10.00 |
 | gpt-4o-mini | 0.15 | 0.60 |
+| gpt-4-1 | 2.00 | 8.00 |
 | claude-3-5-sonnet | 3.00 | 15.00 |
 | claude-3-5-haiku | 0.80 | 4.00 |
 | gemini-1-5-pro | 1.25 | 5.00 |
 | gemini-1-5-flash | 0.075 | 0.30 |
+| deepseek-chat | 0.27 | 1.10 |
+| llama-3-1-70b | 0.90 | 0.90 |
 
 ## Running the tests
 
