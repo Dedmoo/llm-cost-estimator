@@ -6,3 +6,5 @@
 
 - Unit tests for newly supported budget models.
 
+- Document budget model rates in the README table.
+
