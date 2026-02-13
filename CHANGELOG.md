@@ -8,3 +8,5 @@
 
 - Document budget model rates in the README table.
 
+- Example script comparing costs across all models.
+
