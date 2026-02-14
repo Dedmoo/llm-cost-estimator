@@ -10,3 +10,5 @@
 
 - Example script comparing costs across all models.
 
+- Clarify that pricing defaults are illustrative rate cards.
+
