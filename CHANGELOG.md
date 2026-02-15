@@ -16,3 +16,5 @@
 
 - Track follow-up polish after the pricing expansion.
 
+- Sync tests and docs with latest API surface.
+
