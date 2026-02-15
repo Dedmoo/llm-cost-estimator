@@ -12,3 +12,5 @@
 
 - Clarify that pricing defaults are illustrative rate cards.
 
+- Tune the example prompt for a clearer banking scenario.
+
