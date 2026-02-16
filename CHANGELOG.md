@@ -14,3 +14,5 @@
 
 - Tune the example prompt for a clearer banking scenario.
 
+- Track follow-up polish after the pricing expansion.
+
