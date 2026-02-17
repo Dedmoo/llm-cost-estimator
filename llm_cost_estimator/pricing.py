@@ -20,6 +20,7 @@ MODEL_PRICING: dict[str, ModelPrice] = {
     "gpt-4o": ModelPrice(2.50, 10.00),
     "gpt-4o-mini": ModelPrice(0.15, 0.60),
     "gpt-4-1": ModelPrice(2.00, 8.00),
+    "gpt-4.1": ModelPrice(2.00, 8.00),
     "claude-3-5-sonnet": ModelPrice(3.00, 15.00),
     "claude-3-5-haiku": ModelPrice(0.80, 4.00),
     "gemini-1-5-pro": ModelPrice(1.25, 5.00),

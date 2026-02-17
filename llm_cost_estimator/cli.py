@@ -33,18 +33,24 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     prompt = sys.stdin.read() if args.prompt == "-" else args.prompt
 
-    if args.model:
-        est = estimate(prompt, args.model, args.output_tokens)
-        print(f"model:         {est.model}")
-        print(f"input tokens:  {est.input_tokens}")
-        print(f"output tokens: {est.output_tokens}")
-        print(f"total cost:    ${est.total_cost:.6f}")
-        return 0
+    try:
+        if args.model:
+            est = estimate(prompt, args.model, args.output_tokens)
+            print(f"model:         {est.model}")
+            print(f"input tokens:  {est.input_tokens}")
+            print(f"output tokens: {est.output_tokens}")
+            print(f"total cost:    ${est.total_cost:.6f}")
+            return 0
 
-    print(f"Comparing {len(supported_models())} models:\n")
-    for est in compare_models(prompt, args.output_tokens):
-        print(f"  {est.model:<22} ${est.total_cost:.6f}")
-    return 0
+        print(f"Comparing {len(supported_models())} models:\n")
+        for est in compare_models(prompt, args.output_tokens):
+            print(f"  {est.model:<22} ${est.total_cost:.6f}")
+        return 0
+    except (KeyError, ValueError, TypeError) as ex:
+        print(f"error: {ex}", file=sys.stderr)
+        if isinstance(ex, KeyError):
+            print("supported:", ", ".join(supported_models()), file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

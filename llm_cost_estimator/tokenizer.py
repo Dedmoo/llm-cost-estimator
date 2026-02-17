@@ -10,7 +10,8 @@ import re
 
 _WORD_RE = re.compile(r"\w+|[^\w\s]", re.UNICODE)
 
-# Empirically, English text is ~0.75 tokens per word and ~4 chars per token.
+# Empirically, English average is roughly 1.0-1.3 tokens per whitespace word
+# and ~4 characters per token. We use 1.3 so short prompts are not under-estimated.
 _TOKENS_PER_WORD = 1.3
 _CHARS_PER_TOKEN = 4.0
 
