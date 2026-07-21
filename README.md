@@ -78,6 +78,53 @@ type prompt.txt | python -m llm_cost_estimator.cli - -m claude-3-5-sonnet
 | deepseek-chat | 0.27 | 1.10 |
 | llama-3-1-70b | 0.90 | 0.90 |
 
+## Domain model
+
+Class-level view of the main types and how they relate (fields, operations and dependencies).
+
+```mermaid
+classDiagram
+    direction TB
+    class ModelPrice {
+        <<dataclass>>
+        +input_per_million: float
+        +output_per_million: float
+    }
+    class CostEstimate {
+        <<dataclass>>
+        +model: str
+        +input_tokens: int
+        +output_tokens: int
+        +input_cost: float
+        +output_cost: float
+        +total_cost: float
+    }
+    class pricing {
+        <<module>>
+        +MODEL_PRICING: dict
+        +supported_models() list
+        +get_price(model) ModelPrice
+    }
+    class tokenizer {
+        <<module>>
+        +estimate_tokens(text) int
+    }
+    class estimator {
+        <<module>>
+        +estimate(prompt, model, expected_output_tokens) CostEstimate
+        +compare_models(prompt, expected_output_tokens) list
+    }
+    class cli {
+        <<module>>
+        +main(argv) int
+    }
+    pricing ..> ModelPrice
+    estimator ..> CostEstimate
+    estimator ..> pricing
+    estimator ..> tokenizer
+    cli ..> estimator
+```
+
 ## Running the tests
 
 ```bash
