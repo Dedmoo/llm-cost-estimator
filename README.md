@@ -14,6 +14,20 @@ to an application before you ever hit a paid API.
 > Pricing values are illustrative defaults in USD per 1,000,000 tokens. Update
 > `pricing.py` to match your provider's current rate card.
 
+## Scope (honest)
+
+This is a learning / portfolio library, not a billing-grade cost tracker.
+
+| Capability | Status |
+|------------|--------|
+| Heuristic token estimation (word + character blend) | Implemented |
+| Cost calculation from a static, editable pricing table | Implemented |
+| Cross-model comparison, cheapest-first | Implemented |
+| Library API + CLI | Implemented |
+| Exact provider tokenizers (e.g. `tiktoken`, real BPE vocabularies) | Not included (heuristic estimate only) |
+| Live/auto-updated pricing from provider APIs | Not included (static table, edit manually) |
+| Usage tracking / billing integration | Not included |
+
 ## How it works
 
 ```mermaid
